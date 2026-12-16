@@ -1,6 +1,8 @@
+import Button from "./Button";
+
 export default function Header() {
   return (
-    <nav className="flex justify-between items-center gap-4">
+    <header className="flex justify-between items-center gap-4">
       <div>
         <h1 className="text-4xl">Habit Tracker</h1>
         <p className="text-zinc-400 text-xl">
@@ -9,9 +11,11 @@ export default function Header() {
       </div>
       <div>
         <p className="text-zinc-400 text-xl">Dec 10 - Dec 16</p>
-        <button>prev</button>
-        <button>next</button>
+        <div className="flex justify-between items-center mt-2">
+          <Button>Prev</Button>
+          <Button>Next</Button>
+        </div>
       </div>
-    </nav>
+    </header>
   );
 }
