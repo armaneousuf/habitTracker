@@ -1,3 +1,9 @@
+import Header from "./component/Header";
+
 export default function App() {
-  return null;
+  return (
+    <main className="max-w-7xl mx-auto p-10">
+      <Header />
+    </main>
+  )
 }
