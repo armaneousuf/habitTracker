@@ -1,6 +1,6 @@
 import HabitItem from "./HabitItem";
 
-export default function HabitList({habits, deleteHabit}) {
+export default function HabitList({ habits, deleteHabit, toggleDate }) {
   if (habits.length === 0) {
     return (
       <p className="py-12 text-zinc-500 text-xl text-center">
@@ -12,7 +12,12 @@ export default function HabitList({habits, deleteHabit}) {
   return (
     <div className="py-12">
       {habits.map((habit) => (
-        <HabitItem key={habit.id} habit={habit} deleteHabit={deleteHabit} />
+        <HabitItem
+          key={habit.id}
+          habit={habit}
+          deleteHabit={deleteHabit}
+          toggleDate={toggleDate}
+        />
       ))}
     </div>
   );

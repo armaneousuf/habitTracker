@@ -1,14 +1,14 @@
 import { useState } from "react";
 import Button from "./Button";
 
-export default function HabitForm({addHabit}) {
+export default function HabitForm({ addHabit }) {
   const [name, setName] = useState("");
   function handleSubmit(e) {
     e.preventDefault();
     if (name.trim() === "") return;
     setName("");
-    addHabit(name.trim())
-}
+    addHabit(name.trim());
+  }
 
   return (
     <form className="flex gap-3 mt-5" onSubmit={handleSubmit}>
