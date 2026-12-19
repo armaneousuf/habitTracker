@@ -8,9 +8,12 @@ export default function HabitItem({ habit }) {
   });
   return (
     <div className="flex flex-col p-4 bg-zinc-800 gap-2 mt-2 rounded-xl">
-      <div className="flex justify-between items-center">
-        <h2 className="text-xl">{habit.name}</h2>
-        <span>🍁 {habit.streak}</span>
+      <div className="flex items-center justify-between">
+        <div className="flex gap-2 items-center">
+          <h2 className="text-xl">{habit.name}</h2>
+          <span>🍁 {habit.streak}</span>
+        </div>
+        <Button className="border-none p-0 text-red-400 text-[18px]">Delete</Button>
       </div>
       <div className="flex justify-between gap-2">
         {visibleDates.map((date) => (
