@@ -1,6 +1,11 @@
 import HabitItem from "./HabitItem";
 
-export default function HabitList({ habits, deleteHabit, toggleDate }) {
+export default function HabitList({
+  habits,
+  weekStart,
+  deleteHabit,
+  toggleDate,
+}) {
   if (habits.length === 0) {
     return (
       <p className="py-8 sm:py-12 text-zinc-500 text-base sm:text-xl text-center">
@@ -15,6 +20,7 @@ export default function HabitList({ habits, deleteHabit, toggleDate }) {
         <HabitItem
           key={habit.id}
           habit={habit}
+          weekStart={weekStart}
           deleteHabit={deleteHabit}
           toggleDate={toggleDate}
         />

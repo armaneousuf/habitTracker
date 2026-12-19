@@ -22,10 +22,16 @@ function getStreak(completedDates) {
   return streak;
 }
 
-export default function HabitItem({ habit, deleteHabit, toggleDate }) {
+export default function HabitItem({
+  habit,
+  weekStart,
+  deleteHabit,
+  toggleDate,
+}) {
+  const day = weekStart ?? new Date();
   const visibleDates = eachDayOfInterval({
-    start: startOfWeek(new Date(), { weekStartsOn: 6 }),
-    end: endOfWeek(new Date(), { weekStartsOn: 6 }),
+    start: startOfWeek(day, { weekStartsOn: 6 }),
+    end: endOfWeek(day, { weekStartsOn: 6 }),
   });
   const streak = getStreak(habit.completedDates);
 
@@ -33,7 +39,7 @@ export default function HabitItem({ habit, deleteHabit, toggleDate }) {
     <div className="flex flex-col p-3 sm:p-4 bg-zinc-800 gap-3 sm:gap-2 mt-2 rounded-xl">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex gap-2 items-center min-w-0">
-          <h2 className="text-lg sm:text-xl break-words min-w-0">
+          <h2 className="text-lg sm:text-xl wrap-break-word min-w-0">
             {habit.name}
           </h2>
           <span className="shrink-0">🍁 {streak}</span>

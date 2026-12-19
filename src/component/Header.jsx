@@ -1,6 +1,15 @@
+import { endOfWeek, format } from "date-fns";
 import Button from "./Button";
 
-export default function Header() {
+export default function Header({
+  weekStart,
+  onPrevWeek,
+  onNextWeek,
+  disableNextWeek,
+}) {
+  const weekEnd = endOfWeek(weekStart, { weekStartsOn: 6 });
+  const weekRange = `${format(weekStart, "MMM d")} - ${format(weekEnd, "MMM d")}`;
+
   return (
     <header className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
       <div>
@@ -11,11 +20,19 @@ export default function Header() {
       </div>
       <div className="w-full sm:w-auto">
         <p className="text-zinc-400 text-base sm:text-xl sm:text-right">
-          Dec 10 - Dec 16
+          {weekRange}
         </p>
         <div className="flex gap-2 mt-2 sm:justify-end">
-          <Button className="flex-1 sm:flex-none">Prev</Button>
-          <Button className="flex-1 sm:flex-none">Next</Button>
+          <Button onClick={onPrevWeek} className="flex-1 sm:flex-none">
+            Prev
+          </Button>
+          <Button
+            onClick={onNextWeek}
+            disabled={disableNextWeek}
+            className="flex-1 sm:flex-none"
+          >
+            Next
+          </Button>
         </div>
       </div>
     </header>
