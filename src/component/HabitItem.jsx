@@ -7,7 +7,7 @@ import {
   isFuture,
 } from "date-fns";
 
-export default function HabitItem({ habit }) {
+export default function HabitItem({ habit, deleteHabit }) {
   const visibleDates = eachDayOfInterval({
     start: startOfWeek(new Date(), { weekStartsOn: 6 }),
     end: endOfWeek(new Date(), { weekStartsOn: 6 }),
@@ -19,7 +19,7 @@ export default function HabitItem({ habit }) {
           <h2 className="text-xl">{habit.name}</h2>
           <span>🍁 {habit.streak}</span>
         </div>
-        <Button className="border-none p-0 text-red-400 text-[18px]">
+        <Button onClick={() => deleteHabit(habit.id)} className="border-none p-0 text-red-400 text-[18px]">
           Delete
         </Button>
       </div>
