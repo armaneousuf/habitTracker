@@ -1,5 +1,11 @@
 import Button from "./Button";
-import { eachDayOfInterval, endOfWeek, startOfWeek, format } from "date-fns";
+import {
+  eachDayOfInterval,
+  endOfWeek,
+  startOfWeek,
+  format,
+  isFuture,
+} from "date-fns";
 
 export default function HabitItem({ habit }) {
   const visibleDates = eachDayOfInterval({
@@ -13,11 +19,13 @@ export default function HabitItem({ habit }) {
           <h2 className="text-xl">{habit.name}</h2>
           <span>🍁 {habit.streak}</span>
         </div>
-        <Button className="border-none p-0 text-red-400 text-[18px]">Delete</Button>
+        <Button className="border-none p-0 text-red-400 text-[18px]">
+          Delete
+        </Button>
       </div>
       <div className="flex justify-between gap-2">
         {visibleDates.map((date) => (
-          <Button key={date.toISOString()}>
+          <Button key={date.toISOString()} disabled={isFuture(date)}>
             <div className="flex flex-col items-center">
               <span>{format(date, "EEE")}</span>
               <span>{format(date, " d")}</span>
