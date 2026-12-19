@@ -41,6 +41,7 @@ export default function App() {
   return (
     <main className="max-w-7xl mx-auto p-4 sm:p-6 md:p-10">
       <Header
+        habits={habits}
         weekStart={weekStart}
         onPrevWeek={() => setWeekOffset((offset) => offset - 1)}
         onNextWeek={() => setWeekOffset((offset) => Math.min(0, offset + 1))}
