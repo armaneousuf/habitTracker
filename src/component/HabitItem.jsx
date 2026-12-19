@@ -30,20 +30,22 @@ export default function HabitItem({ habit, deleteHabit, toggleDate }) {
   const streak = getStreak(habit.completedDates);
 
   return (
-    <div className="flex flex-col p-4 bg-zinc-800 gap-2 mt-2 rounded-xl">
-      <div className="flex items-center justify-between">
-        <div className="flex gap-2 items-center">
-          <h2 className="text-xl">{habit.name}</h2>
-          <span>🍁 {streak}</span>
+    <div className="flex flex-col p-3 sm:p-4 bg-zinc-800 gap-3 sm:gap-2 mt-2 rounded-xl">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex gap-2 items-center min-w-0">
+          <h2 className="text-lg sm:text-xl break-words min-w-0">
+            {habit.name}
+          </h2>
+          <span className="shrink-0">🍁 {streak}</span>
         </div>
         <Button
           onClick={() => deleteHabit(habit.id)}
-          className="border-none p-0 text-red-400 text-[18px]"
+          className="border-none p-0 text-red-400 text-base sm:text-[18px] shrink-0"
         >
           Delete
         </Button>
       </div>
-      <div className="flex justify-between gap-2">
+      <div className="grid grid-cols-7 gap-1 sm:gap-2">
         {visibleDates.map((date) => {
           const dateStr = format(date, "yyyy-MM-dd");
           const isDone = habit.completedDates.includes(dateStr);
@@ -53,10 +55,14 @@ export default function HabitItem({ habit, deleteHabit, toggleDate }) {
               key={dateStr}
               disabled={isFuture(date)}
               onClick={() => toggleDate(habit.id, dateStr)}
-              className={isDone ? "bg-green-600 hover:bg-green-500" : ""}
+              className={`w-full min-w-0 p-1.5 sm:p-2 text-sm sm:text-base md:text-xl ${
+                isDone ? "bg-green-600 hover:bg-green-500" : ""
+              }`}
             >
-              <div className="flex flex-col items-center">
-                <span>{format(date, "EEE")}</span>
+              <div className="flex flex-col items-center leading-tight">
+                <span className="text-xs sm:text-sm md:text-base">
+                  {format(date, "EEE")}
+                </span>
                 <span>{format(date, "d")}</span>
               </div>
             </Button>

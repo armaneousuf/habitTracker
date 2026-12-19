@@ -34,7 +34,7 @@ export default function App() {
   }
 
   return (
-    <main className="max-w-7xl mx-auto p-10">
+    <main className="max-w-7xl mx-auto p-4 sm:p-6 md:p-10">
       <Header />
       <HabitForm addHabit={addHabit} />
       <HabitList

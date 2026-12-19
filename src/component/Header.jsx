@@ -2,18 +2,20 @@ import Button from "./Button";
 
 export default function Header() {
   return (
-    <header className="flex justify-between items-center gap-4">
+    <header className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
       <div>
-        <h1 className="text-4xl">Habit Tracker</h1>
-        <p className="text-zinc-400 text-xl">
+        <h1 className="text-3xl sm:text-4xl">Habit Tracker</h1>
+        <p className="text-zinc-400 text-base sm:text-xl">
           <span>1 / 1 done today</span>
         </p>
       </div>
-      <div>
-        <p className="text-zinc-400 text-xl">Dec 10 - Dec 16</p>
-        <div className="flex justify-between items-center mt-2">
-          <Button>Prev</Button>
-          <Button>Next</Button>
+      <div className="w-full sm:w-auto">
+        <p className="text-zinc-400 text-base sm:text-xl sm:text-right">
+          Dec 10 - Dec 16
+        </p>
+        <div className="flex gap-2 mt-2 sm:justify-end">
+          <Button className="flex-1 sm:flex-none">Prev</Button>
+          <Button className="flex-1 sm:flex-none">Next</Button>
         </div>
       </div>
     </header>
